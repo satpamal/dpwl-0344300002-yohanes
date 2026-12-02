@@ -955,10 +955,10 @@ class Pembayaran_model
   }
 
   /**
-   * P10: Mengambil daftar transaksi yang dapat diproses pelunasannya.
-   *
-   * Total transaksi menggunakan snapshot tarif pada t_pilih.
+   * P10: Mengambil daftar transaksi untuk antrean pelunasan dan riwayat pembayaran.
    * Pembayaran yang mengurangi kewajiban hanya yang berstatus valid.
+   *
+   * @return array{belum_lunas: array, sudah_lunas: array}
    */
   public function getDaftarPelunasan(): array
   {
@@ -985,7 +985,7 @@ class Pembayaran_model
     FROM t_sewa s
     INNER JOIN t_penyewa p
       ON p.user_plg = s.user_plg
-    WHERE s.status_sewa IN ('disetujui', 'lunas')
+    WHERE s.status_sewa IN ('disetujui', 'aktif', 'lunas', 'selesai')
       AND EXISTS (
         SELECT 1
         FROM t_pilih tp
@@ -1010,27 +1010,37 @@ class Pembayaran_model
     $daftar = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     $stmt->close();
 
-    foreach ($daftar as &$item) {
+    $belumLunas = [];
+    $sudahLunas = [];
+
+    foreach ($daftar as $item) {
       $item['total_transaksi'] = (int) $item['total_transaksi'];
       $item['total_terbayar'] = (int) $item['total_terbayar'];
       $item['sisa_kewajiban'] = max(
         0,
         $item['total_transaksi'] - $item['total_terbayar']
       );
+
+      if (
+        in_array($item['status_sewa'], ['disetujui', 'aktif'], true)
+        && $item['sisa_kewajiban'] > 0
+      ) {
+        $belumLunas[] = $item;
+        continue;
+      }
+
+      if (
+        in_array($item['status_sewa'], ['lunas', 'selesai'], true)
+        && $item['sisa_kewajiban'] === 0
+      ) {
+        $sudahLunas[] = $item;
+      }
     }
-    unset($item);
 
-    /* return array_values(array_filter(
-      $daftar,
-      static fn(array $item): bool => $item['sisa_kewajiban'] > 0
-    )); */
-
-    return array_values(array_filter(
-      $daftar,
-      static fn(array $item): bool =>
-      $item['sisa_kewajiban'] > 0 ||
-        $item['status_sewa'] === 'lunas'
-    ));
+    return [
+      'belum_lunas' => $belumLunas,
+      'sudah_lunas' => $sudahLunas
+    ];
   }
 
   /**
@@ -1357,7 +1367,7 @@ class Pembayaran_model
 
       if (!in_array(
         $transaksi['status_sewa'],
-        ['disetujui', 'lunas'],
+        ['disetujui', 'lunas', 'aktif'],
         true
       )) {
         throw new RuntimeException(
@@ -1489,7 +1499,7 @@ class Pembayaran_model
         "UPDATE t_sewa
         SET status_sewa = 'lunas'
         WHERE kode_sewa = ?
-          AND status_sewa IN ('disetujui', 'lunas')"
+          AND status_sewa IN ('disetujui', 'lunas', 'aktif')"
       );
 
       if (!$stmt) {

@@ -5,9 +5,7 @@
     <!-- Sidebar user panel (optional) -->
     <div class="user-panel">
       <div class="pull-left image">
-        <img src="<?= $adminlte_url . 'dist/img/user2-160x160.jpg' ?>" class="img-circle" alt="User
-
-Image">
+        <img src="<?= $adminlte_url . 'dist/img/user2-160x160.jpg' ?>" class="img-circle" alt="User Image">
       </div>
       <div class="pull-left info">
         <p>
@@ -57,9 +55,16 @@ search"></i>
       </li>
       <li>
         <a href="<?= htmlspecialchars(site_url('admin/pembayaran'), ENT_QUOTES, 'UTF-8') ?>">
-          <i class="fa fa-money"></i> <span>Verifikasi Pembayaran</span>
+          <i class="fa fa-money"></i> <span>Verifikasi Pembayaran DP</span>
         </a>
       </li>
+
+      <li>
+        <a href="<?= htmlspecialchars(site_url('admin/serah-terima'), ENT_QUOTES, 'UTF-8') ?>">
+          <i class="fa fa-key"></i> <span>Serah Terima</span>
+        </a>
+      </li>
+
       <li>
         <a href="<?= htmlspecialchars(site_url('admin/pembayaran/pelunasan'), ENT_QUOTES, 'UTF-8') ?>">
           <i class="fa fa-credit-card"></i> <span>Pelunasan Transaksi</span>
@@ -67,8 +72,8 @@ search"></i>
       </li>
 
       <li>
-        <a href="<?= htmlspecialchars(site_url('admin/serah-terima'), ENT_QUOTES, 'UTF-8') ?>">
-          <i class="fa fa-key"></i> <span>Serah Terima</span>
+        <a href="<?= htmlspecialchars(site_url('admin/pengembalian'), ENT_QUOTES, 'UTF-8') ?>">
+          <i class="fa fa-undo"></i> <span>Pengembalian Kendaraan</span>
         </a>
       </li>
     </ul>

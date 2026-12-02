@@ -163,3 +163,10 @@ P12 mempertahankan tabel transaksi, pembayaran, kendaraan, dan pengembalian yang
 Tidak dibuat tabel `t_kembali_detail` maupun perubahan pada tabel `t_denda`.
 
 Perhitungan dan pencatatan denda keterlambatan dikembangkan pada P13.
+
+1. membuat application/models/Pengembalian_model.php
+2. membuat application/controllers/Pengembalian_controller.php
+3. ubah application\config\routes.php
+4. ubah application/views/templates/sidebar.php untuk menambahkan menu
+5. Membuat application/views/admin/pengembalian.php
+6. Membuat application/views/admin/pengembalian_detail.php
