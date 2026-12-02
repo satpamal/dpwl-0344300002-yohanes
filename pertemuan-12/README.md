@@ -119,8 +119,39 @@ Controller Pengembalian bertanggung jawab menangani permintaan untuk menampilkan
 - [x] Pemeriksaan sintaks PHP telah dilakukan.
 - [ ] Pengujian fungsional melalui aplikasi setelah integrasi Route dan View.
 
+## E. Integrasi Route dan Menu Pengembalian Kendaraan
+
+### File yang Diubah
+
+1. `application/config/routes.php`
+2. `application/views/templates/sidebar.php`
+
+### Implementasi Route
+
+Menambahkan tiga route untuk menghubungkan URL dengan `Pengembalian_controller`:
+
+| URL                                | Controller dan Method               |
+| ---------------------------------- | ----------------------------------- |
+| `admin/pengembalian`               | `Pengembalian_controller/index`     |
+| `admin/pengembalian/detail/(:any)` | `Pengembalian_controller/detail/$1` |
+| `admin/pengembalian/proses/(:any)` | `Pengembalian_controller/proses/$1` |
+
+### Implementasi Menu
+
+Menambahkan menu **Pengembalian Kendaraan** pada sidebar admin dengan tautan menuju `admin/pengembalian`.
+
+### Pemeriksaan
+
+- [x] Pemetaan ketiga route telah diperiksa.
+- [x] Kesesuaian nama Controller dan method telah diperiksa.
+- [x] Tautan menu Pengembalian Kendaraan telah diperiksa.
+- [ ] Pengujian navigasi melalui browser setelah View selesai diimplementasikan.
+
+**Catatan:** Pengujian navigasi dan integrasi melalui aplikasi dilakukan pada tahap F.7.
+
 1. buat application\models\Pengembalian_model.php => ok
 2. buat application\controllers\Pengembalian_controller.php => ok
-3. buat application\views\admin\pengembalian.php
-4. buat application\views\admin\pengembalian_detail.php
-5.
+3. tambah routing application\config\routes.php dan tambah menu di application\views\templates\sidebar.php=> ok
+4. buat application\views\admin\pengembalian.php
+5. buat application\views\admin\pengembalian_detail.php
+6.
