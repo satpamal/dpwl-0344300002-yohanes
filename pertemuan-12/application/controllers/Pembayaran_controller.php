@@ -161,7 +161,7 @@ class Pembayaran_controller extends Controller
     $this->wajibMetode('GET');
 
     try {
-      $daftarPembayaran = $this->pembayaranModel
+      $daftarPelunasan = $this->pembayaranModel
         ->getDaftarPelunasan();
 
       $flash = $_SESSION['flash_pembayaran'] ?? null;
@@ -169,8 +169,7 @@ class Pembayaran_controller extends Controller
 
       $this->view('admin/pelunasan', [
         'username' => $_SESSION['admin_username'],
-        'daftarBelumLunas' => $daftarPembayaran['belum_lunas'],
-        'daftarSudahLunas' => $daftarPembayaran['sudah_lunas'],
+        'daftarPelunasan' => $daftarPelunasan,
         'flash' => $flash
       ]);
     } catch (Throwable $e) {
