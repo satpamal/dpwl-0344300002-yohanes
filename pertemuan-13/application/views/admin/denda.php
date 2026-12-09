@@ -59,15 +59,22 @@ $formatDurasi = static function ($detik): string {
           <table class="table table-bordered table-striped">
             <thead>
               <tr>
-                <th>No.</th><th>Kode Transaksi</th><th>Nama Penyewa</th>
-                <th>Waktu Seharusnya</th><th>Waktu Aktual</th>
-                <th>Selisih Waktu</th><th>Kode Pelunasan</th>
-                <th>Jumlah Kendaraan</th><th>Aksi</th>
+                <th>No.</th>
+                <th>Kode Transaksi</th>
+                <th>Nama Penyewa</th>
+                <th>Waktu Seharusnya</th>
+                <th>Waktu Aktual</th>
+                <th>Selisih Waktu</th>
+                <th>Kode Pelunasan</th>
+                <th>Jumlah Kendaraan</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
               <?php if (!$daftarDenda): ?>
-                <tr><td colspan="9" class="text-center">Tidak ada pengembalian terlambat yang siap diproses sebagai denda.</td></tr>
+                <tr>
+                  <td colspan="9" class="text-center">Tidak ada pengembalian terlambat yang siap diproses sebagai denda.</td>
+                </tr>
               <?php else: ?>
                 <?php foreach ($daftarDenda as $i => $item): ?>
                   <?php
@@ -108,15 +115,23 @@ $formatDurasi = static function ($detik): string {
           <table class="table table-bordered table-striped">
             <thead>
               <tr>
-                <th>No.</th><th>Kode Denda</th><th>Kode Transaksi</th>
-                <th>Nama Penyewa</th><th>Kode Pengembalian</th>
-                <th>Jumlah Jam</th><th>Tarif per Jam</th>
-                <th>Total Denda</th><th>Status Sewa</th><th>Aksi</th>
+                <th>No.</th>
+                <th>Kode Denda</th>
+                <th>Kode Transaksi</th>
+                <th>Nama Penyewa</th>
+                <th>Kode Pengembalian</th>
+                <th>Jumlah Jam</th>
+                <th>Tarif per Jam</th>
+                <th>Total Denda</th>
+                <th>Status Sewa</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
               <?php if (!$daftarDendaTercatat): ?>
-                <tr><td colspan="10" class="text-center">Belum ada denda yang dicatat.</td></tr>
+                <tr>
+                  <td colspan="10" class="text-center">Belum ada denda yang dicatat.</td>
+                </tr>
               <?php else: ?>
                 <?php foreach ($daftarDendaTercatat as $i => $item): ?>
                   <?php $urlCetak = site_url('admin/denda/cetak/' . str_replace('/', '~', (string) ($item['kode_denda'] ?? ''))); ?>
