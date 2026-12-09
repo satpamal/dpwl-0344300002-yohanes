@@ -92,3 +92,11 @@ Waktu seharusnya diperoleh dari `t_sewa.tgl_selesai` dan `t_sewa.wkt_ambil`, sed
 git add .
 git commit -m "Menambahkan pengambilan data pengembalian pada Model Denda P13"
 git push
+
+### C.3. Menghitung Selisih Tanggal dan Waktu
+
+Perhitungan selisih waktu dilakukan menggunakan fungsi `TIMESTAMP()` dan `TIMESTAMPDIFF()` pada MySQL.
+
+Waktu seharusnya diperoleh dari tanggal selesai sewa dan waktu pengambilan kendaraan. Waktu aktual diperoleh dari waktu pengembalian pada tabel `t_kembali`.
+
+Hasil perhitungan digunakan sebagai informasi pendukung bagi admin. Kelayakan pencatatan denda tetap ditentukan oleh status pengembalian `terlambat` yang telah dicatat pada P12.
