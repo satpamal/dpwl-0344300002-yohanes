@@ -59,16 +59,30 @@ Pencatatan denda menggunakan transaksi database dan MySQL named lock untuk menge
 
 Nomor urut kode denda dimulai dari 1 dan dibatasi maksimal 9 pada tanggal penerbitan yang sama.
 
-### B.4. Verifikasi
-
-- Pemeriksaan sintaks PHP: [Isi hasil aktual].
-- Pemeriksaan integrasi database: Belum dilakukan.
-- Pengujian pengambilan daftar denda: Belum dilakukan.
-- Pengujian penyimpanan denda: Belum dilakukan.
-- Status implementasi: Kode Model telah ditulis, menunggu verifikasi eksekusi.
-
 git add .
 git commit -m "Menambahkan Model Denda P13"
+git push
+
+### B.4. Verifikasi
+
+Hasil pemeriksaan dan pengujian Model Denda adalah sebagai berikut:
+
+- Pemeriksaan sintaks PHP: Berhasil, tidak ditemukan kesalahan sintaks pada `application/models/Denda_model.php`.
+- Pemeriksaan integrasi database: Berhasil, Model dapat mengambil data melalui koneksi MySQLi.
+- Pengujian pengambilan daftar denda: Berhasil, Model menampilkan pengembalian terlambat yang belum memiliki pencatatan denda.
+- Pengujian pengambilan detail denda: Berhasil, Model menampilkan informasi transaksi, penyewa, dan seluruh kendaraan dalam transaksi.
+- Pengujian perhitungan dan penyimpanan denda: Berhasil, data denda tersimpan dengan kode `FINE/20261209/1`, jumlah keterlambatan 1 jam, tarif Rp50.000 per jam, dan total denda Rp50.000.
+- Pengujian pembentukan kode denda: Berhasil, kode mengikuti format `FINE/YYYYMMDD/N`.
+- Pengujian pencegahan duplikasi: Berhasil, pencatatan denda kedua untuk kode pengembalian yang sama ditolak.
+- Pengujian validasi jumlah jam: Berhasil, nilai negatif dan nilai melebihi batas 127 ditolak.
+- Pengujian validasi tarif: Berhasil, nilai negatif dan nilai melebihi batas 8.388.607 ditolak.
+- Pemeriksaan konsistensi data: Berhasil, setelah pengujian hanya terdapat satu record denda untuk `RET/20261209/01`, dengan jumlah jam 1 dan tarif Rp50.000.
+- Pemeriksaan ulang sintaks PHP setelah pengujian: Berhasil, tidak ditemukan kesalahan sintaks.
+
+**Status implementasi:** Model Denda telah selesai diimplementasikan, diperiksa, dan diuji secara fungsional. Pengembangan dilanjutkan ke implementasi Controller Denda.
+
+git add .
+git commit -m "Mendokumentasikan hasil pengujian Model Denda P13"
 git push
 
 1. membuat application/models/Denda_model.php
