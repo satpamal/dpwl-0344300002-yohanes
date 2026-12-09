@@ -53,17 +53,17 @@ class Denda_model
         WHERE tp.kode_sewa = s.kode_sewa
       ) AS jumlah_kendaraan
     FROM t_sewa s
-    INNER JOIN t_penyewa p
-      ON p.user_plg = s.user_plg
-    INNER JOIN t_bayar b
-      ON b.kode_sewa = s.kode_sewa
-      AND b.jns_byr = 'pelunasan'
-      AND b.sttus_byr = 'valid'
-    INNER JOIN t_kembali k
-      ON k.kode_bayar = b.kode_bayar
-      AND k.stts_blk = 'terlambat'
-    LEFT JOIN t_denda d
-      ON d.kode_kembali = k.kode_kembali
+INNER JOIN t_penyewa p
+  ON p.user_plg = s.user_plg
+INNER JOIN t_bayar b
+  ON b.kode_sewa = s.kode_sewa
+  AND b.jns_byr = 'pelunasan'
+  AND b.sttus_byr = 'valid'
+INNER JOIN t_kembali k
+  ON k.kode_bayar = b.kode_bayar
+  AND k.stts_blk = 'terlambat'
+LEFT JOIN t_denda d
+  ON d.kode_kembali = k.kode_kembali
     WHERE s.status_sewa = 'lunas'
       AND d.kode_denda IS NULL
     ORDER BY k.tgl_wkt_blk ASC, k.kode_kembali ASC";

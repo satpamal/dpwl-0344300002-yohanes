@@ -100,3 +100,31 @@ Perhitungan selisih waktu dilakukan menggunakan fungsi `TIMESTAMP()` dan `TIMEST
 Waktu seharusnya diperoleh dari tanggal selesai sewa dan waktu pengambilan kendaraan. Waktu aktual diperoleh dari waktu pengembalian pada tabel `t_kembali`.
 
 Hasil perhitungan digunakan sebagai informasi pendukung bagi admin. Kelayakan pencatatan denda tetap ditentukan oleh status pengembalian `terlambat` yang telah dicatat pada P12.
+
+git add .
+git commit -m "Menambahkan perhitungan selisih waktu pengembalian P13"
+git push
+
+### C.4. Pengambilan Data Menggunakan JOIN dan Kueri Multi-Tabel
+
+Pada tahap ini, `Denda_model.php` menggunakan `JOIN` untuk mengambil data yang diperlukan dalam pengelolaan denda. Method `getDaftarDenda()` menggabungkan tabel berikut:
+
+- `t_sewa` sebagai sumber data transaksi.
+- `t_penyewa` untuk mengambil identitas penyewa.
+- `t_bayar` untuk mengambil data pembayaran pelunasan yang berstatus valid.
+- `t_kembali` untuk mengambil data pengembalian yang berstatus terlambat.
+- `t_denda` untuk memeriksa apakah pengembalian sudah memiliki catatan denda.
+
+Relasi antartabel menggunakan kolom `user_plg`, `kode_sewa`, dan `kode_bayar`. Penggunaan `LEFT JOIN` pada tabel `t_denda` memungkinkan Model mengidentifikasi pengembalian yang belum memiliki catatan denda melalui kondisi `d.kode_denda IS NULL`.
+
+Method `getDaftarDenda()` juga menggunakan subkueri `COUNT(*)` pada tabel `t_pilih` untuk memperoleh jumlah kendaraan dalam setiap transaksi berdasarkan `kode_sewa`.
+
+**File:** `application/models/Denda_model.php`
+
+**Method:** `getDaftarDenda()`
+
+**Hasil implementasi:** Model dapat mengambil daftar transaksi berstatus `lunas` yang memiliki pembayaran pelunasan valid dan pengembalian berstatus `terlambat`, tetapi belum tercatat pada tabel `t_denda`.
+
+git add .
+git commit -m "Mengimplementasikan kueri multi-tabel untuk daftar denda P13"
+git push
