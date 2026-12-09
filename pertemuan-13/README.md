@@ -183,3 +183,22 @@ Route denda diarahkan ke `Denda_controller`, sedangkan route riwayat transaksi d
 git add .
 git commit -m "Menambahkan route denda dan riwayat transaksi P13"
 git push
+
+### E.2. Mengintegrasikan Menu Denda pada Sidebar Admin
+
+Berkas `application/views/templates/sidebar.php` dimodifikasi dengan menambahkan menu **Denda Keterlambatan** pada navigasi admin.
+
+Menu ditempatkan setelah menu **Pengembalian Kendaraan** dan diarahkan ke URL `admin/denda` melalui fungsi `site_url()`.
+
+Ikon `fa-money` digunakan untuk menandai menu denda. Fungsi `htmlspecialchars()` diterapkan pada URL untuk mengamankan nilai atribut HTML.
+
+**Verifikasi:**
+
+- Menu Denda Keterlambatan tampil pada sidebar admin.
+- Menu mengarah ke halaman `admin/denda`.
+- Menu-menu dari pertemuan sebelumnya tetap tersedia.
+- Tampilan dan navigasi sidebar tidak mengalami perubahan yang tidak diperlukan.
+
+git add .
+git commit -m "Menambahkan menu denda pada sidebar admin P13"
+git push
