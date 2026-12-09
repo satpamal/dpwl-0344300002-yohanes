@@ -71,60 +71,23 @@ git push
 
 ## C. Implementasi Model Denda dan Riwayat Transaksi
 
-### C.1. Inisialisasi Koneksi Basis Data MySQLi
+### C.1. Implementasi Model Denda
 
-Berkas `application/models/Denda_model.php` dibuat sebagai Model Denda. Konstruktor mengambil koneksi MySQLi dari variabel global `$db`, memvalidasi ketersediaan koneksi, dan menyimpannya pada properti `$this->db`.
+Model Denda diimplementasikan pada `application/models/Denda_model.php` menggunakan PHP dan MySQLi.
 
-Model menggunakan koneksi yang telah disediakan aplikasi sehingga tidak membuat koneksi basis data baru pada setiap pemanggilan method.
+File ini menyediakan method untuk:
 
-git add .
-git commit -m "Membuat Model Denda P13"
-git push
+- Mengambil daftar pengembalian terlambat yang belum memiliki denda.
+- Mengambil daftar denda yang sudah tercatat.
+- Mengambil detail pengembalian dan detail bukti denda.
+- Mengambil daftar kendaraan dalam transaksi.
+- Membuat kode denda dengan format `FINE/YYYYMMDD/N`.
+- Memproses pencatatan denda menggunakan transaksi basis data.
 
-### C.2. Mengambil Data Pengembalian dan Waktu Menggunakan MySQLi
+Method `prosesDenda()` memvalidasi persyaratan pengembalian dan status transaksi, mencegah pencatatan denda ganda, menyimpan data ke tabel `t_denda`, serta memperbarui status transaksi menjadi `selesai` dan status kendaraan menjadi `tersedia`.
 
-Method `getDaftarDenda()` ditambahkan pada `Denda_model.php` untuk mengambil data pengembalian terlambat yang belum memiliki pencatatan denda.
-
-Kueri menghubungkan tabel `t_sewa`, `t_penyewa`, `t_bayar`, `t_kembali`, dan `t_denda`. Pengambilan data menggunakan MySQLi prepared statement dan hasilnya dikembalikan dalam bentuk larik asosiatif.
-
-Waktu seharusnya diperoleh dari `t_sewa.tgl_selesai` dan `t_sewa.wkt_ambil`, sedangkan waktu aktual diperoleh dari `t_kembali.tgl_wkt_blk`.
-
-git add .
-git commit -m "Menambahkan pengambilan data pengembalian pada Model Denda P13"
-git push
-
-### C.3. Menghitung Selisih Tanggal dan Waktu
-
-Perhitungan selisih waktu dilakukan menggunakan fungsi `TIMESTAMP()` dan `TIMESTAMPDIFF()` pada MySQL.
-
-Waktu seharusnya diperoleh dari tanggal selesai sewa dan waktu pengambilan kendaraan. Waktu aktual diperoleh dari waktu pengembalian pada tabel `t_kembali`.
-
-Hasil perhitungan digunakan sebagai informasi pendukung bagi admin. Kelayakan pencatatan denda tetap ditentukan oleh status pengembalian `terlambat` yang telah dicatat pada P12.
+Penyimpanan denda dan perubahan status dilakukan dalam satu transaksi basis data. Apabila proses mengalami kegagalan, perubahan dibatalkan melalui mekanisme `rollback`.
 
 git add .
-git commit -m "Menambahkan perhitungan selisih waktu pengembalian P13"
-git push
-
-### C.4. Pengambilan Data Menggunakan JOIN dan Kueri Multi-Tabel
-
-Pada tahap ini, `Denda_model.php` menggunakan `JOIN` untuk mengambil data yang diperlukan dalam pengelolaan denda. Method `getDaftarDenda()` menggabungkan tabel berikut:
-
-- `t_sewa` sebagai sumber data transaksi.
-- `t_penyewa` untuk mengambil identitas penyewa.
-- `t_bayar` untuk mengambil data pembayaran pelunasan yang berstatus valid.
-- `t_kembali` untuk mengambil data pengembalian yang berstatus terlambat.
-- `t_denda` untuk memeriksa apakah pengembalian sudah memiliki catatan denda.
-
-Relasi antartabel menggunakan kolom `user_plg`, `kode_sewa`, dan `kode_bayar`. Penggunaan `LEFT JOIN` pada tabel `t_denda` memungkinkan Model mengidentifikasi pengembalian yang belum memiliki catatan denda melalui kondisi `d.kode_denda IS NULL`.
-
-Method `getDaftarDenda()` juga menggunakan subkueri `COUNT(*)` pada tabel `t_pilih` untuk memperoleh jumlah kendaraan dalam setiap transaksi berdasarkan `kode_sewa`.
-
-**File:** `application/models/Denda_model.php`
-
-**Method:** `getDaftarDenda()`
-
-**Hasil implementasi:** Model dapat mengambil daftar transaksi berstatus `lunas` yang memiliki pembayaran pelunasan valid dan pengembalian berstatus `terlambat`, tetapi belum tercatat pada tabel `t_denda`.
-
-git add .
-git commit -m "Mengimplementasikan kueri multi-tabel untuk daftar denda P13"
+git commit -m "Mengimplementasikan Model Denda P13"
 git push
