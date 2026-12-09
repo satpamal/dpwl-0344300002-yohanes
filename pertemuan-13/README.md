@@ -30,3 +30,46 @@ Perbedaan isi berkas `README.md` merupakan perubahan dokumentasi yang dilakukan 
 git add .
 git commit -m "Menyiapkan baseline P12 untuk pengembangan P13"
 git push
+
+## B. Implementasi Model Denda
+
+### B.1. Membuat Model Denda
+
+**File:** `application/models/Denda_model.php`
+
+Model Denda dibuat untuk menangani pengambilan data pengembalian terlambat, pengambilan detail transaksi, perhitungan selisih waktu pengembalian, serta pencatatan denda berdasarkan keputusan admin.
+
+Implementasi menggunakan MySQLi prepared statement dan mempertahankan struktur tabel `t_denda` yang telah tersedia sejak P12.
+
+### B.2. Method Model
+
+Model Denda menyediakan method:
+
+- `getDaftarDenda()` untuk mengambil pengembalian terlambat yang belum memiliki record denda.
+- `getDetailDenda()` untuk mengambil detail pengembalian dan transaksi.
+- `getDaftarKendaraan()` untuk mengambil kendaraan dalam transaksi.
+- `buatKodeDenda()` untuk membuat kode denda dengan format `FINE/YYYYMMDD/N`.
+- `prosesDenda()` untuk memvalidasi dan menyimpan keputusan akhir admin.
+
+Perhitungan selisih waktu dilakukan menggunakan fungsi `TIMESTAMPDIFF()` MySQL. Hasil perhitungan digunakan sebagai informasi pendukung keputusan admin, sedangkan jumlah jam dan tarif yang disimpan mengikuti nilai akhir yang ditetapkan admin.
+
+### B.3. Validasi dan Pencegahan Duplikasi
+
+Pencatatan denda menggunakan transaksi database dan MySQL named lock untuk mengendalikan pembuatan nomor urut harian. Model juga memeriksa agar satu pengembalian tidak dicatat kembali sebagai denda.
+
+Nomor urut kode denda dimulai dari 1 dan dibatasi maksimal 9 pada tanggal penerbitan yang sama.
+
+### B.4. Verifikasi
+
+- Pemeriksaan sintaks PHP: [Isi hasil aktual].
+- Pemeriksaan integrasi database: Belum dilakukan.
+- Pengujian pengambilan daftar denda: Belum dilakukan.
+- Pengujian penyimpanan denda: Belum dilakukan.
+- Status implementasi: Kode Model telah ditulis, menunggu verifikasi eksekusi.
+
+git add .
+git commit -m "Menambahkan Model Denda P13"
+git push
+
+1. membuat application/models/Denda_model.php
+2.
