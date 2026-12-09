@@ -17,20 +17,17 @@ $kodeSewa = (string) ($detail['kode_sewa'] ?? '');
 $kodeBayar = (string) ($detail['kode_bayar'] ?? '');
 
 $waktuTerjadwal = trim(
-  (string) ($detail['tgl_selesai'] ?? '')
-    . ' '
-    . (string) ($detail['wkt_ambil'] ?? '')
+  (string) ($detail['tgl_selesai'] ?? '') . ' ' .
+    (string) ($detail['wkt_ambil'] ?? '')
 );
-
 $waktuAktual = (string) ($detail['tgl_wkt_blk'] ?? '');
 
-$durasiDetik = (int) ($keterlambatanDetik ?? 0);
+$keterlambatanDetik = (int) ($detail['keterlambatan_detik'] ?? 0);
+$detikAbsolut = abs($keterlambatanDetik);
 
-$detikAbsolut = abs($durasiDetik);
 $jam = intdiv($detikAbsolut, 3600);
-$sisaDetik = $detikAbsolut % 3600;
-$menit = intdiv($sisaDetik, 60);
-$detik = $sisaDetik % 60;
+$menit = intdiv($detikAbsolut % 3600, 60);
+$detik = $detikAbsolut % 60;
 
 $durasiTerlambat = sprintf(
   '%d jam %d menit %d detik',
@@ -39,15 +36,18 @@ $durasiTerlambat = sprintf(
   $detik
 );
 
-if ($durasiDetik < 0) {
+if ($keterlambatanDetik < 0) {
   $durasiTerlambat = 'Lebih awal ' . $durasiTerlambat;
 }
 
-$rekomendasiJam = (int) ($rekomendasiJam ?? 0);
-$tarifDefault = (int) ($tarifDefault ?? 50000);
+$rekomendasiJam = $keterlambatanDetik > 0
+  ? (int) ceil($keterlambatanDetik / 3600)
+  : 0;
+
+$tarifDefault = 50000;
+
 $urlProses = site_url(
-  'admin/denda/proses/'
-    . str_replace('/', '~', $kodeKembali)
+  'admin/denda/proses/' . str_replace('/', '~', $kodeKembali)
 );
 ?>
 
@@ -81,11 +81,8 @@ $urlProses = site_url(
         ? 'success'
         : (($flash['type'] ?? '') === 'info' ? 'info' : 'danger');
       ?>
-
       <div class="alert alert-<?= $e($jenisFlash) ?> alert-dismissible">
-        <button type="button" class="close" data-dismiss="alert">
-          &times;
-        </button>
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
         <?= $e($flash['message']) ?>
       </div>
     <?php endif; ?>
@@ -94,7 +91,6 @@ $urlProses = site_url(
       <div class="box-header with-border">
         <h3 class="box-title">Informasi Transaksi dan Penyewa</h3>
       </div>
-
       <div class="box-body">
         <dl class="dl-horizontal">
           <dt>Kode transaksi</dt>
@@ -139,7 +135,6 @@ $urlProses = site_url(
       <div class="box-header with-border">
         <h3 class="box-title">Informasi Pembayaran Pelunasan</h3>
       </div>
-
       <div class="box-body">
         <dl class="dl-horizontal">
           <dt>Kode pembayaran</dt>
@@ -175,7 +170,6 @@ $urlProses = site_url(
       <div class="box-header with-border">
         <h3 class="box-title">Informasi Pengembalian Kendaraan</h3>
       </div>
-
       <div class="box-body">
         <dl class="dl-horizontal">
           <dt>Kode pengembalian</dt>
@@ -199,9 +193,7 @@ $urlProses = site_url(
 
           <dt>Durasi keterlambatan</dt>
           <dd>
-            <strong class="text-danger">
-              <?= $e($durasiTerlambat) ?>
-            </strong>
+            <strong class="text-danger"><?= $e($durasiTerlambat) ?></strong>
           </dd>
         </dl>
       </div>
@@ -211,7 +203,6 @@ $urlProses = site_url(
       <div class="box-header with-border">
         <h3 class="box-title">Daftar Kendaraan dalam Transaksi</h3>
       </div>
-
       <div class="box-body table-responsive">
         <table class="table table-bordered table-striped">
           <thead>
@@ -224,7 +215,6 @@ $urlProses = site_url(
               <th>Status Kendaraan</th>
             </tr>
           </thead>
-
           <tbody>
             <?php if (!$daftarKendaraan): ?>
               <tr>
@@ -236,11 +226,8 @@ $urlProses = site_url(
               <?php foreach ($daftarKendaraan as $i => $kendaraan): ?>
                 <tr>
                   <td><?= (int) $i + 1 ?></td>
-
                   <td><?= $e($kendaraan['no_plat'] ?? '') ?></td>
-
                   <td><?= $e($kendaraan['nm_mobil'] ?? '') ?></td>
-
                   <td>
                     Rp <?= number_format(
                           (float) ($kendaraan['hrg_sewa'] ?? 0),
@@ -249,12 +236,7 @@ $urlProses = site_url(
                           '.'
                         ) ?>
                   </td>
-
-                  <td>
-                    <?= (int) ($kendaraan['n_hari'] ?? 0) ?>
-                    hari
-                  </td>
-
+                  <td><?= (int) ($kendaraan['n_hari'] ?? 0) ?> hari</td>
                   <td><?= $e($kendaraan['status_unit'] ?? '') ?></td>
                 </tr>
               <?php endforeach; ?>
@@ -268,7 +250,6 @@ $urlProses = site_url(
       <div class="box-header with-border">
         <h3 class="box-title">Pencatatan Denda Keterlambatan</h3>
       </div>
-
       <div class="box-body">
 
         <div class="alert alert-warning">
@@ -276,7 +257,6 @@ $urlProses = site_url(
           Sistem memberikan rekomendasi jumlah jam berdasarkan durasi
           keterlambatan. Admin bertanggung jawab menentukan jumlah jam
           dan tarif akhir sebelum denda disimpan.
-
           <ul>
             <li>Jumlah jam dapat disesuaikan oleh admin.</li>
             <li>Tarif awal yang disarankan adalah Rp50.000 per jam.</li>
@@ -285,16 +265,11 @@ $urlProses = site_url(
           </ul>
         </div>
 
-        <form
-          method="post"
-          action="<?= $e($urlProses) ?>"
-          id="form-denda">
-
+        <form method="post" action="<?= $e($urlProses) ?>" id="form-denda">
           <div class="form-group">
             <label for="telat_jam">
               Jumlah Jam Keterlambatan yang Dikenakan
             </label>
-
             <input
               type="number"
               name="telat_jam"
@@ -305,7 +280,6 @@ $urlProses = site_url(
               step="1"
               value="<?= $rekomendasiJam ?>"
               required>
-
             <p class="help-block">
               Rekomendasi sistem:
               <strong><?= $rekomendasiJam ?> jam</strong>,
@@ -315,10 +289,7 @@ $urlProses = site_url(
           </div>
 
           <div class="form-group">
-            <label for="tarif_per_jam">
-              Tarif Denda per Jam (Rupiah)
-            </label>
-
+            <label for="tarif_per_jam">Tarif Denda per Jam (Rupiah)</label>
             <input
               type="number"
               name="tarif_per_jam"
@@ -329,17 +300,13 @@ $urlProses = site_url(
               step="1"
               value="<?= $tarifDefault ?>"
               required>
-
             <p class="help-block">
               Tarif awal Rp50.000 per jam. Nilai akhir ditentukan admin.
             </p>
           </div>
 
           <div class="well">
-            <h4>
-              <strong>Estimasi Total Denda</strong>
-            </h4>
-
+            <h4><strong>Estimasi Total Denda</strong></h4>
             <h3 class="text-danger" id="total-denda">
               Rp <?= number_format(
                     $rekomendasiJam * $tarifDefault,
@@ -348,10 +315,7 @@ $urlProses = site_url(
                     '.'
                   ) ?>
             </h3>
-
-            <small>
-              Jumlah jam × tarif denda per jam.
-            </small>
+            <small>Jumlah jam × tarif denda per jam.</small>
           </div>
 
           <div class="alert alert-danger">
@@ -364,18 +328,14 @@ $urlProses = site_url(
             type="submit"
             class="btn btn-primary"
             onclick="return confirm('Apakah Anda yakin akan menyimpan denda dengan jumlah jam dan tarif tersebut?')">
-            <i class="fa fa-save"></i>
-            Simpan Denda
+            <i class="fa fa-save"></i> Simpan Denda
           </button>
         </form>
       </div>
     </div>
 
-    <a
-      href="<?= $e(site_url('admin/denda')) ?>"
-      class="btn btn-default">
-      <i class="fa fa-arrow-left"></i>
-      Kembali ke daftar denda
+    <a href="<?= $e(site_url('admin/denda')) ?>" class="btn btn-default">
+      <i class="fa fa-arrow-left"></i> Kembali ke daftar denda
     </a>
 
   </section>
