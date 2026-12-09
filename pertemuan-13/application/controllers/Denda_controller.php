@@ -1,4 +1,3 @@
-
 <?php
 
 require_once APPPATH . 'models/Denda_model.php';

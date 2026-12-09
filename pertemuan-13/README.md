@@ -111,3 +111,22 @@ Total denda dihitung berdasarkan perkalian `telat_jam` dengan `tarif_per_jam` ta
 git add .
 git commit -m "Menambahkan model riwayat transaksi penyewa P13"
 git push
+
+### D.1. Membuat Controller Denda
+
+Controller Denda dibuat pada `application/controllers/Denda_controller.php` untuk menangani proses pengelolaan denda oleh admin.
+
+Controller ini menyediakan method untuk:
+
+- `index()` menampilkan daftar pengembalian terlambat yang belum memiliki denda dan daftar denda yang telah tercatat.
+- `detail()` menampilkan detail pengembalian terlambat beserta kendaraan dalam transaksi.
+- `cetak()` menampilkan bukti denda yang telah dicatat.
+- `proses()` menerima jumlah jam keterlambatan dan tarif per jam, kemudian meneruskan pencatatan kepada Model.
+
+Controller membatasi akses menggunakan `require_admin_login()` dan memeriksa metode HTTP melalui `wajibMetode()`. Permintaan untuk menampilkan halaman menggunakan GET, sedangkan pemrosesan denda menggunakan POST.
+
+Setelah proses berhasil atau gagal, pesan hasil disimpan dalam session dan pengguna diarahkan melalui `redirectDenganPesan()` menggunakan pola Post-Redirect-Get (PRG). Validasi aturan bisnis dan penyimpanan data tetap dilakukan oleh `Denda_model.php`.
+
+git add .
+git commit -m "Mengimplementasikan Controller Denda P13"
+git push
