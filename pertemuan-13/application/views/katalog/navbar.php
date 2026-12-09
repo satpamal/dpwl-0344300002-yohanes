@@ -85,11 +85,6 @@ $jumlahKeranjang = (int) ($jumlahKeranjang ?? 0);
                 Pembayaran Saya
               </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="<?= $e(site_url('penyewa/riwayat-transaksi')) ?>">
-                Riwayat Transaksi
-              </a>
-            </li>
           <?php endif; ?>
 
           <?php if (!$isPenyewaLogin): ?>

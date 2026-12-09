@@ -68,3 +68,15 @@ Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengel
 git add .
 git commit -m "Mendokumentasikan analisis kebutuhan denda dan riwayat transaksi P13"
 git push
+
+## C. Implementasi Model Denda dan Riwayat Transaksi
+
+### C.1. Inisialisasi Koneksi Basis Data MySQLi
+
+Berkas `application/models/Denda_model.php` dibuat sebagai Model Denda. Konstruktor mengambil koneksi MySQLi dari variabel global `$db`, memvalidasi ketersediaan koneksi, dan menyimpannya pada properti `$this->db`.
+
+Model menggunakan koneksi yang telah disediakan aplikasi sehingga tidak membuat koneksi basis data baru pada setiap pemanggilan method.
+
+git add .
+git commit -m "Membuat Model Denda P13"
+git push
