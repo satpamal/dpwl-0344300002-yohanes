@@ -130,3 +130,29 @@ Setelah proses berhasil atau gagal, pesan hasil disimpan dalam session dan pengg
 git add .
 git commit -m "Mengimplementasikan Controller Denda P13"
 git push
+
+### D.2. Memodifikasi Controller Penyewa untuk Menampilkan Riwayat Transaksi
+
+Berkas `application/controllers/Penyewa_controller.php` dimodifikasi dengan menambahkan method `riwayatTransaksi()`. Method ini menangani permintaan halaman riwayat transaksi penyewa yang sedang login.
+
+Proses yang diterapkan meliputi:
+
+1. Memeriksa session `penyewa_user_plg` untuk memastikan penyewa telah login.
+2. Membatasi akses halaman menggunakan metode HTTP GET.
+3. Mengambil identitas penyewa dari session.
+4. Memanggil `getRiwayatTransaksi()` pada `Transaksi_model` untuk memperoleh data transaksi milik penyewa.
+5. Mengirimkan data riwayat transaksi dan jumlah kendaraan pada keranjang aktif ke view `penyewa/riwayat_transaksi`.
+6. Menangani kesalahan pengambilan data menggunakan pencatatan error dan respons HTTP 500.
+
+Penambahan method ini mempertahankan pemisahan tanggung jawab MVC. Controller menangani validasi akses dan alur permintaan, Model mengambil data dari basis data, sedangkan View menampilkan riwayat transaksi.
+
+**Verifikasi:**
+
+- Pastikan method `riwayatTransaksi()` berada di dalam class `Penyewa_controller`.
+- Pastikan pemanggilan `getRiwayatTransaksi()` sesuai dengan method pada `Transaksi_model`.
+- Pastikan view `penyewa/riwayat_transaksi` tersedia.
+- Pastikan route `penyewa/riwayat-transaksi` mengarah ke `Penyewa_controller/riwayatTransaksi`.
+
+git add .
+git commit -m "Menambahkan riwayat transaksi pada Controller Penyewa P13"
+git push
