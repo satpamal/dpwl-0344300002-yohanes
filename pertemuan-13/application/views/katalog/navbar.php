@@ -76,21 +76,22 @@ $jumlahKeranjang = (int) ($jumlahKeranjang ?? 0);
           <li class="nav-item">
             <a class="nav-link"
               href="<?= $e(site_url('katalog')) ?>#katalog">
-              Katalog Kendaraan
+              Katalog
             </a>
           </li>
           <?php if ($isPenyewaLogin): ?>
             <li class="nav-item">
               <a class="nav-link" href="<?= $e(site_url('pembayaran')) ?>">
-                Pembayaran Saya
+                Pembayaran
               </a>
             </li>
 
-            <li>
-              <a href="<?= htmlspecialchars(site_url('penyewa/riwayat-transaksi'), ENT_QUOTES, 'UTF-8') ?>">
-                <i class="fa fa-history"></i> <span>Riwayat</span>
+            <li class="nav-item">
+              <a class="nav-link" href="<?= $e(site_url('penyewa/riwayat-transaksi')) ?>">
+                Riwayat
               </a>
             </li>
+
           <?php endif; ?>
 
           <?php if (!$isPenyewaLogin): ?>

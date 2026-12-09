@@ -263,3 +263,45 @@ Formulir mengirimkan data `telat_jam` dan `tarif_per_jam` menggunakan metode POS
 git add .
 git commit -m "Membuat View detail dan proses denda P13"
 git push
+
+### F.3. Membuat View Cetak Bukti Denda (`denda_cetak.php`)
+
+Berkas `application/views/admin/denda_cetak.php` dibuat untuk menampilkan bukti pencatatan denda keterlambatan yang dapat dicetak oleh admin.
+
+Dokumen memuat kode denda, kode pengembalian, kode transaksi, identitas penyewa, rincian kendaraan, jumlah jam keterlambatan, tarif denda per jam, total denda, dan informasi pelunasan transaksi.
+
+Total denda dihitung berdasarkan perkalian jumlah jam keterlambatan dengan tarif denda per jam. Tampilan cetak diatur menggunakan CSS `@media print` dengan ukuran kertas A4 orientasi potret. Navigasi administrasi dan tombol yang tidak diperlukan disembunyikan ketika dokumen dicetak.
+
+**Verifikasi:**
+
+- Data denda dan transaksi ditampilkan sesuai kode denda yang dipilih.
+- Identitas penyewa dan rincian kendaraan ditampilkan.
+- Total denda sesuai hasil perhitungan.
+- Informasi pelunasan ditampilkan.
+- Tombol Cetak Bukti Denda menjalankan fasilitas cetak peramban.
+- Tata letak cetak menggunakan ukuran A4 potret.
+- Elemen navigasi tidak ikut tercetak.
+
+git add .
+git commit -m "Membuat View cetak bukti denda P13"
+git push
+
+### F.4. Membuat View Riwayat Transaksi Penyewa
+
+Membuat file `application/views/penyewa/riwayat_transaksi.php` untuk menampilkan riwayat transaksi penyewa. Informasi yang ditampilkan meliputi status transaksi, rincian kendaraan, pembayaran, pengembalian, dan denda keterlambatan.
+
+View menggunakan template penyewa yang terdiri atas `header.php`, `navbar.php`, dan `footer.php`. Data transaksi diterima melalui variabel `$riwayat` yang dikirimkan oleh `Penyewa_controller` berdasarkan hasil pengolahan `Transaksi_model`.
+
+Rincian pembayaran, pengembalian, dan denda ditampilkan menggunakan komponen Bootstrap Collapse. Informasi internal pengembalian (`ket_blk`) tidak ditampilkan kepada penyewa.
+
+**Verifikasi:**
+
+- View dapat diakses melalui route `penyewa/riwayat-transaksi`.
+- Daftar transaksi dan rincian datanya ditampilkan sesuai hasil query.
+- Kondisi tanpa transaksi menampilkan pesan yang sesuai.
+- Seluruh status transaksi dapat ditampilkan.
+- Informasi khusus admin tidak ditampilkan pada halaman penyewa.
+
+git add .
+git commit -m "Membuat View riwayat transaksi penyewa P13"
+git push

@@ -20,12 +20,14 @@ $rupiah = static fn($value): string => 'Rp ' . number_format(
 
 $waktuKembali = (string) ($detail['tgl_wkt_blk'] ?? '');
 $waktuBayar = (string) ($detail['tgl_wkt_byr'] ?? '');
+
 $totalDenda = (int) ($detail['telat_jam'] ?? 0)
   * (int) ($detail['tarif_per_jam'] ?? 0);
 ?>
 
 <style>
   @media print {
+
     .main-header,
     .main-sidebar,
     .main-footer,
@@ -103,6 +105,7 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
   }
 
   @media print {
+
     html,
     body {
       font-size: 9px !important;
@@ -157,9 +160,9 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
       font-size: 8.5px !important;
     }
 
-    .bukti-denda .table > thead > tr > th,
-    .bukti-denda .table > tbody > tr > th,
-    .bukti-denda .table > tbody > tr > td {
+    .bukti-denda .table>thead>tr>th,
+    .bukti-denda .table>tbody>tr>th,
+    .bukti-denda .table>tbody>tr>td {
       padding: 3px 5px !important;
       line-height: 1.1 !important;
     }
@@ -192,6 +195,7 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
     <div class="box box-default">
       <div class="box-body">
         <div class="bukti-denda">
+
           <div class="identitas">
             <h2><strong>BUKTI PENCATATAN DENDA</strong></h2>
             <h3>Denda Keterlambatan Pengembalian Kendaraan</h3>
@@ -260,7 +264,7 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
               <?php else: ?>
                 <?php foreach ($daftarKendaraan as $i => $kendaraan): ?>
                   <tr>
-                    <td><?= $i + 1 ?></td>
+                    <td><?= (int) $i + 1 ?></td>
                     <td><?= $e($kendaraan['nm_mobil'] ?? '') ?></td>
                     <td><?= $e($kendaraan['no_plat'] ?? '') ?></td>
                   </tr>
@@ -274,7 +278,14 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
             <tbody>
               <tr>
                 <th style="width: 55%">Jumlah jam keterlambatan yang ditetapkan</th>
-                <td><?= number_format((int) ($detail['telat_jam'] ?? 0), 0, ',', '.') ?> jam</td>
+                <td>
+                  <?= number_format(
+                    (int) ($detail['telat_jam'] ?? 0),
+                    0,
+                    ',',
+                    '.'
+                  ) ?> jam
+                </td>
               </tr>
               <tr>
                 <th>Tarif denda per jam</th>
@@ -320,16 +331,22 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
             <br><br><br>
             <p>____________________________</p>
           </div>
+
         </div>
 
         <div class="no-print text-center">
-          <button type="button" class="btn btn-primary" onclick="window.print()">
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="window.print()">
             <i class="fa fa-print"></i> Cetak Bukti Denda
           </button>
+
           <a href="<?= $e(site_url('admin/denda')) ?>" class="btn btn-default">
             <i class="fa fa-arrow-left"></i> Kembali
           </a>
         </div>
+
       </div>
     </div>
   </section>
