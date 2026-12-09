@@ -222,4 +222,3 @@ Tuliskan kendala yang ditemukan, penyebabnya, tindakan perbaikan, dan hasil peng
 3. tambah routing application\config\routes.php dan tambah menu di application\views\templates\sidebar.php=> ok
 4. buat application\views\admin\pengembalian.php => ok
 5. buat application\views\admin\pengembalian_detail.php => ok
-6.
