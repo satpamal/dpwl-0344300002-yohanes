@@ -85,6 +85,12 @@ $jumlahKeranjang = (int) ($jumlahKeranjang ?? 0);
                 Pembayaran Saya
               </a>
             </li>
+
+            <li>
+              <a href="<?= htmlspecialchars(site_url('penyewa/riwayat-transaksi'), ENT_QUOTES, 'UTF-8') ?>">
+                <i class="fa fa-history"></i> <span>Riwayat</span>
+              </a>
+            </li>
           <?php endif; ?>
 
           <?php if (!$isPenyewaLogin): ?>

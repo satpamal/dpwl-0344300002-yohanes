@@ -202,3 +202,21 @@ Ikon `fa-money` digunakan untuk menandai menu denda. Fungsi `htmlspecialchars()`
 git add .
 git commit -m "Menambahkan menu denda pada sidebar admin P13"
 git push
+
+### E.3. Mengintegrasikan Navigasi Riwayat pada Navbar Penyewa
+
+Berkas `application/views/templates/navbar.php` dimodifikasi dengan menambahkan menu **Riwayat** pada navigasi penyewa.
+
+Menu diarahkan ke URL `penyewa/riwayat-transaksi` melalui fungsi `site_url()`. Fungsi `htmlspecialchars()` diterapkan untuk mengamankan URL sebagai atribut HTML. Ikon `fa-history` digunakan sebagai penanda visual menu.
+
+**Verifikasi:**
+
+- Menu Riwayat tersedia pada navbar penyewa.
+- Menu mengarah ke halaman `penyewa/riwayat-transaksi`.
+- Menu hanya ditambahkan pada navigasi penyewa.
+- Menu navigasi dari pertemuan sebelumnya tetap dipertahankan.
+- Pengujian akses dan tampilan halaman dilakukan setelah integrasi View selesai.
+
+git add .
+git commit -m "Menambahkan menu riwayat pada navbar penyewa P13"
+git push
