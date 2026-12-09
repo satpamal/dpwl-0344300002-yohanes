@@ -80,3 +80,15 @@ Model menggunakan koneksi yang telah disediakan aplikasi sehingga tidak membuat 
 git add .
 git commit -m "Membuat Model Denda P13"
 git push
+
+### C.2. Mengambil Data Pengembalian dan Waktu Menggunakan MySQLi
+
+Method `getDaftarDenda()` ditambahkan pada `Denda_model.php` untuk mengambil data pengembalian terlambat yang belum memiliki pencatatan denda.
+
+Kueri menghubungkan tabel `t_sewa`, `t_penyewa`, `t_bayar`, `t_kembali`, dan `t_denda`. Pengambilan data menggunakan MySQLi prepared statement dan hasilnya dikembalikan dalam bentuk larik asosiatif.
+
+Waktu seharusnya diperoleh dari `t_sewa.tgl_selesai` dan `t_sewa.wkt_ambil`, sedangkan waktu aktual diperoleh dari `t_kembali.tgl_wkt_blk`.
+
+git add .
+git commit -m "Menambahkan pengambilan data pengembalian pada Model Denda P13"
+git push
