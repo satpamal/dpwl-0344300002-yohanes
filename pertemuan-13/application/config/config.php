@@ -5,3 +5,4 @@ $config['base_url'] = 'http://localhost/dpwl-0344300002/';
 // $config['index_page'] = 'index.php';
 // P6: menghilangkan penulisan index.php pada URL aplikasi
 $config['index_page'] = '';
+date_default_timezone_set('Asia/Jakarta');

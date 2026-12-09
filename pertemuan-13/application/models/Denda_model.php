@@ -20,6 +20,9 @@ class Denda_model
 
   /**
    * Mengambil pengembalian terlambat yang belum memiliki denda.
+   * Status terlambat ditentukan oleh admin.
+   * Selisih waktu hanya menjadi informasi pendukung.
+   *
    * Relasi: t_sewa -> t_bayar -> t_kembali -> t_denda.
    */
   public function getDaftarDenda(): array
@@ -64,11 +67,6 @@ class Denda_model
           ON d.kode_kembali = k.kode_kembali
         WHERE s.status_sewa = 'lunas'
           AND d.kode_denda IS NULL
-          AND TIMESTAMPDIFF(
-              SECOND,
-              TIMESTAMP(s.tgl_selesai, s.wkt_ambil),
-              k.tgl_wkt_blk
-          ) > 0
         ORDER BY k.tgl_wkt_blk ASC, k.kode_kembali ASC";
 
     $stmt = $this->db->prepare($sql);
@@ -84,6 +82,65 @@ class Denda_model
 
       throw new RuntimeException(
         'Daftar pengembalian terlambat gagal diambil.'
+      );
+    }
+
+    $daftar = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+
+    return $daftar;
+  }
+
+  /**
+   * Mengambil daftar pengembalian terlambat yang sudah dicatat dendanya.
+   */
+  public function getDaftarDendaTercatat(): array
+  {
+    $sql = "SELECT
+          d.kode_denda,
+          d.telat_jam,
+          d.tarif_per_jam,
+          (d.telat_jam * d.tarif_per_jam) AS total_denda,
+          k.kode_kembali,
+          k.tgl_wkt_blk,
+          k.stts_blk,
+          s.kode_sewa,
+          s.tgl_mulai,
+          s.tgl_selesai,
+          s.wkt_ambil,
+          s.status_sewa,
+          p.user_plg,
+          p.nm_lngkp,
+          b.kode_bayar,
+          (
+            SELECT COUNT(*)
+            FROM t_pilih tp
+            WHERE tp.kode_sewa = s.kode_sewa
+          ) AS jumlah_kendaraan
+        FROM t_denda d
+        INNER JOIN t_kembali k
+          ON k.kode_kembali = d.kode_kembali
+        INNER JOIN t_bayar b
+          ON b.kode_bayar = k.kode_bayar
+        INNER JOIN t_sewa s
+          ON s.kode_sewa = b.kode_sewa
+        INNER JOIN t_penyewa p
+          ON p.user_plg = s.user_plg
+        ORDER BY d.kode_denda DESC";
+
+    $stmt = $this->db->prepare($sql);
+
+    if (!$stmt) {
+      throw new RuntimeException(
+        'Query daftar denda yang sudah dicatat gagal disiapkan.'
+      );
+    }
+
+    if (!$stmt->execute()) {
+      $stmt->close();
+
+      throw new RuntimeException(
+        'Daftar denda yang sudah dicatat gagal diambil.'
       );
     }
 
@@ -146,11 +203,6 @@ class Denda_model
           AND k.stts_blk = 'terlambat'
           AND s.status_sewa = 'lunas'
           AND d.kode_denda IS NULL
-          AND TIMESTAMPDIFF(
-              SECOND,
-              TIMESTAMP(s.tgl_selesai, s.wkt_ambil),
-              k.tgl_wkt_blk
-          ) > 0
         LIMIT 1";
 
     $stmt = $this->db->prepare($sql);
@@ -168,6 +220,87 @@ class Denda_model
 
       throw new RuntimeException(
         'Detail pengembalian terlambat gagal diambil.'
+      );
+    }
+
+    $detail = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if ($detail === null) {
+      return null;
+    }
+
+    $detail['daftar_kendaraan'] = $this->getDaftarKendaraan(
+      (string) $detail['kode_sewa']
+    );
+
+    return $detail;
+  }
+
+  /**
+   * Mengambil detail denda beserta data transaksi untuk bukti cetak.
+   */
+  public function getDetailBuktiDenda(string $kodeDenda): ?array
+  {
+    $kodeDenda = trim($kodeDenda);
+
+    if ($kodeDenda === '') {
+      throw new InvalidArgumentException(
+        'Kode denda wajib diisi.'
+      );
+    }
+
+    $sql = "SELECT
+          d.kode_denda,
+          d.telat_jam,
+          d.tarif_per_jam,
+          (d.telat_jam * d.tarif_per_jam) AS total_denda,
+          k.kode_kembali,
+          k.tgl_wkt_blk,
+          k.stts_blk,
+          k.ket_blk,
+          b.kode_bayar,
+          b.tgl_wkt_byr,
+          b.nominal AS nominal_pelunasan,
+          b.mtode_byr,
+          b.sttus_byr,
+          s.kode_sewa,
+          s.tgl_mulai,
+          s.tgl_selesai,
+          s.wkt_ambil,
+          s.status_sewa,
+          p.user_plg,
+          p.nm_lngkp,
+          p.nik,
+          p.no_hp,
+          p.almt_lngkp
+        FROM t_denda d
+        INNER JOIN t_kembali k
+          ON k.kode_kembali = d.kode_kembali
+        INNER JOIN t_bayar b
+          ON b.kode_bayar = k.kode_bayar
+        INNER JOIN t_sewa s
+          ON s.kode_sewa = b.kode_sewa
+        INNER JOIN t_penyewa p
+          ON p.user_plg = s.user_plg
+        WHERE d.kode_denda = ?
+        LIMIT 1";
+
+    $stmt = $this->db->prepare($sql);
+
+    if (!$stmt) {
+      throw new RuntimeException(
+        'Query detail bukti denda gagal disiapkan.'
+      );
+    }
+
+    $stmt->bind_param('s', $kodeDenda);
+
+    if (!$stmt->execute()) {
+      $stmt->close();
+
+      throw new RuntimeException(
+        'Detail bukti denda gagal diambil.'
       );
     }
 
@@ -287,8 +420,8 @@ class Denda_model
 
   /**
    * Menyimpan keputusan akhir admin ke tabel t_denda.
-   * Nilai yang disimpan adalah jam dan tarif yang dikirim admin,
-   * bukan hasil perhitungan otomatis sistem.
+   * Status pengembalian terlambat menjadi dasar pencatatan.
+   * Selisih waktu tidak menjadi syarat penyimpanan.
    */
   public function prosesDenda(
     string $kodeKembali,
@@ -356,7 +489,7 @@ class Denda_model
       $this->db->begin_transaction();
       $transaksiDimulai = true;
 
-      // Kunci dan validasi record pengembalian beserta transaksi sumbernya.
+      // Validasi pengembalian, pelunasan, dan transaksi sumber.
       $stmt = $this->db->prepare(
         "SELECT
           k.kode_kembali,
@@ -420,13 +553,6 @@ class Denda_model
         );
       }
 
-      // Selisih dihitung oleh MySQL agar konsisten dengan waktu database.
-      if ((int) $pengembalian['keterlambatan_detik'] <= 0) {
-        throw new DomainException(
-          'Waktu pengembalian tidak menunjukkan keterlambatan yang valid.'
-        );
-      }
-
       // Cegah pencatatan denda kedua untuk pengembalian yang sama.
       $stmt = $this->db->prepare(
         "SELECT kode_denda
@@ -474,6 +600,7 @@ class Denda_model
 
       $dataTanggal = $hasilTanggal->fetch_assoc();
       $hasilTanggal->free();
+
       $tanggalKode = (string) ($dataTanggal['tanggal_kode'] ?? '');
 
       if (!preg_match('/^\d{8}$/', $tanggalKode)) {
@@ -516,6 +643,98 @@ class Denda_model
       }
 
       $stmt->close();
+
+      // Selesaikan transaksi setelah denda berhasil dicatat.
+      $kodeSewa = (string) $pengembalian['kode_sewa'];
+
+      $stmt = $this->db->prepare(
+        "UPDATE t_sewa
+         SET status_sewa = 'selesai'
+         WHERE kode_sewa = ?
+           AND status_sewa = 'lunas'"
+      );
+
+      if (!$stmt) {
+        throw new RuntimeException(
+          'Pembaruan status transaksi gagal disiapkan.'
+        );
+      }
+
+      $stmt->bind_param('s', $kodeSewa);
+
+      if (!$stmt->execute()) {
+        $stmt->close();
+
+        throw new RuntimeException(
+          'Status transaksi gagal diubah menjadi selesai.'
+        );
+      }
+
+      $statusSewaDiperbarui = ($stmt->affected_rows === 1);
+      $stmt->close();
+
+      if (!$statusSewaDiperbarui) {
+        throw new RuntimeException(
+          'Status transaksi tidak berhasil diperbarui menjadi selesai.'
+        );
+      }
+
+      // Seluruh kendaraan dalam transaksi dikembalikan ke status tersedia.
+      $stmt = $this->db->prepare(
+        "UPDATE t_mobil m
+         INNER JOIN t_pilih p
+           ON p.no_plat = m.no_plat
+         SET m.status_unit = 'tersedia'
+         WHERE p.kode_sewa = ?"
+      );
+
+      if (!$stmt) {
+        throw new RuntimeException(
+          'Pembaruan status kendaraan gagal disiapkan.'
+        );
+      }
+
+      $stmt->bind_param('s', $kodeSewa);
+
+      if (!$stmt->execute()) {
+        $stmt->close();
+
+        throw new RuntimeException(
+          'Status kendaraan gagal diubah menjadi tersedia.'
+        );
+      }
+
+      $stmt->close();
+
+      // Pastikan transaksi memang memiliki kendaraan terkait.
+      $stmt = $this->db->prepare(
+        'SELECT COUNT(*) AS jumlah FROM t_pilih WHERE kode_sewa = ?'
+      );
+
+      if (!$stmt) {
+        throw new RuntimeException(
+          'Pemeriksaan kendaraan transaksi gagal disiapkan.'
+        );
+      }
+
+      $stmt->bind_param('s', $kodeSewa);
+
+      if (!$stmt->execute()) {
+        $stmt->close();
+
+        throw new RuntimeException(
+          'Pemeriksaan kendaraan transaksi gagal dijalankan.'
+        );
+      }
+
+      $dataJumlahKendaraan = $stmt->get_result()->fetch_assoc();
+      $stmt->close();
+
+      if ((int) ($dataJumlahKendaraan['jumlah'] ?? 0) < 1) {
+        throw new RuntimeException(
+          'Transaksi tidak memiliki kendaraan yang terdaftar.'
+        );
+      }
 
       $this->db->commit();
       $transaksiDimulai = false;

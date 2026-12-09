@@ -85,5 +85,66 @@ git add .
 git commit -m "Mendokumentasikan hasil pengujian Model Denda P13"
 git push
 
+### B.5. Implementasi Model Riwayat Transaksi
+
+File: application/models/Transaksi_model.php
+
+Menambahkan method getRiwayatTransaksi($userPlg) untuk mengambil seluruh transaksi berdasarkan identitas penyewa yang sedang login. Data transaksi diambil dari t_sewa, sedangkan rincian kendaraan, pembayaran, pengembalian, dan denda diambil melalui query terpisah.
+
+Pemisahan query relasi digunakan agar satu transaksi tidak menghasilkan baris berulang ketika memiliki beberapa kendaraan atau pembayaran. Seluruh query menggunakan MySQLi prepared statement. Total denda dihitung dari telat_jam × tarif_per_jam, mengikuti nilai yang ditetapkan admin.
+
+### B.6. Implementasi Controller dan Routing
+
+File: application/controllers/Penyewa_controller.php
+
+Menambahkan method riwayatTransaksi() untuk memeriksa sesi penyewa, membatasi akses menggunakan metode GET, memanggil Model Riwayat Transaksi, dan meneruskan hasilnya ke View. Pengguna yang belum login diarahkan ke halaman login penyewa.
+
+File: application/config/routes.php
+
+Menambahkan route:
+$route['penyewa/riwayat-transaksi'] = 'Penyewa_controller/riwayatTransaksi';
+
+### B.7. Implementasi View dan Navigasi
+
+File: application/views/penyewa/riwayat_transaksi.php
+
+View menampilkan seluruh transaksi milik penyewa yang sedang login, meliputi status transaksi, periode sewa, kendaraan, pembayaran DP/pelunasan, pengembalian, dan denda apabila tersedia. Rincian proses ditampilkan melalui panel yang dapat dibuka dan ditutup.
+
+File: application/views/katalog/navbar.php
+
+Menambahkan menu Riwayat Transaksi yang hanya ditampilkan ketika penyewa telah login.
+
+### B.8. Pengujian dan Verifikasi
+
+Lakukan pengujian berikut setelah seluruh berkas diterapkan pada workspace:
+
+1. Pemeriksaan sintaks PHP pada seluruh berkas yang ditambahkan atau diubah.
+2. Akses route penyewa/riwayat-transaksi tanpa login; sistem harus mengarahkan pengguna ke halaman login penyewa.
+3. Login sebagai penyewa yang memiliki transaksi; sistem hanya menampilkan transaksi dengan user_plg sesuai sesi login.
+4. Login sebagai penyewa tanpa transaksi; sistem menampilkan informasi bahwa belum terdapat transaksi.
+5. Periksa transaksi dengan status keranjang, diajukan, disetujui, aktif, lunas, selesai, ditolak, dan batal.
+6. Periksa rincian kendaraan dan nominal subtotal berdasarkan hrg_sewa × n_hari.
+7. Periksa pembayaran DP dan pelunasan beserta nominal dan status masing-masing.
+8. Periksa data pengembalian dan denda pada transaksi yang telah memiliki data tersebut.
+9. Pastikan satu transaksi hanya tampil satu kali meskipun memiliki beberapa kendaraan atau pembayaran.
+10. Uji bahwa transaksi milik penyewa lain tidak dapat ditampilkan dengan mengubah parameter URL atau identitas request.
+    Status pengujian: Pemeriksaan sintaks PHP pada berkas implementasi telah dilakukan. Pengujian integrasi melalui browser dan verifikasi hasil query pada database belum dilakukan pada tahap penyusunan kode ini. Hasil aktual harus dicatat setelah pengujian di workspace.
+
+admin:
+
 1. membuat application/models/Denda_model.php
-2.
+2. membuat application/controllers/Denda_controller.php
+3. membuat application/views/admin/denda.php
+4. membuat application/views/admin/denda_detail.php
+5. membuat application\views\admin\denda_cetak.php
+6. menambah routing application\config\routes.php
+7. menambah menu di application/views/templates/sidebar.php
+8. modifikasi application\config\config.php dengan date_default_timezone_set('Asia/Jakarta');
+
+untuk penyewa:
+
+1. modifikasi application/models/Transaksi_model.php: Menambahkan method getRiwayatTransaksi() untuk mengambil transaksi beserta kendaraan, pembayaran, pengembalian, dan denda.
+2. modifikasi application/controllers/Penyewa_controller.php: Menambahkan method riwayatTransaksi() untuk memeriksa sesi penyewa dan menampilkan riwayat.
+3. modifikasi application/config/routes.php: Menambahkan route penyewa/riwayat-transaksi.
+4. modifikasi application/views/katalog/navbar.php: Menambahkan menu Riwayat Transaksi untuk penyewa yang sudah login.
+5. membuat application/views/penyewa/riwayat_transaksi.php: View daftar transaksi beserta rincian kendaraan, pembayaran, pengembalian, dan denda.
