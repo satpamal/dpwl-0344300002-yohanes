@@ -205,8 +205,55 @@ git add .
 git commit -m "Mendokumentasikan pemeriksaan route dan navigasi P14"
 git push
 
+### F.1. Pengembangan View Dasbor Admin
+
+View dasbor admin dikembangkan pada `application/views/admin/index.php`.
+
+Perubahan meliputi:
+
+- Menampilkan enam indikator utama dasbor.
+- Menyediakan filter berdasarkan tanggal mulai dan tanggal selesai.
+- Mempertahankan nilai periode yang dipilih pada formulir filter.
+- Menampilkan informasi periode yang sedang digunakan.
+- Menyajikan grafik Doughnut untuk memperlihatkan jumlah transaksi berdasarkan status sewa.
+- Menampilkan keterangan status dan jumlah transaksi di samping grafik.
+- Menggunakan Chart.js dari aset lokal AdminLTE 2.4.18.
+- Menangani kondisi ketika data tidak tersedia.
+
+Data indikator dan grafik diterima dari Controller. View bertanggung jawab menyajikan data tersebut dalam bentuk kartu indikator, formulir filter, dan grafik tanpa melakukan penghitungan ulang terhadap data dari basis data.
+
+Setelah implementasi selesai, periksa kesesuaian tampilan, nilai indikator, filter periode, grafik, dan penanganan data kosong.
+
+**Dokumentasikan hasil implementasi pada `pertemuan-14\README.md`:**
+
+### F.1. Pengembangan View Dasbor Admin
+
+View dasbor admin dikembangkan pada `application/views/admin/index.php`.
+
+Hasil implementasi meliputi:
+
+1. Enam indikator utama dasbor.
+2. Filter periode berdasarkan tanggal mulai dan tanggal selesai.
+3. Informasi periode yang dipilih.
+4. Satu grafik Doughnut berdasarkan status transaksi.
+5. Keterangan status dan jumlah transaksi.
+6. Integrasi Chart.js menggunakan aset lokal AdminLTE 2.4.18.
+7. Penanganan kondisi data kosong.
+
+**Catatan temuan dan perbaikan:**
+
+- ...
+
+**Status Implementasi:** [Selesai / Perlu Perbaikan]
+
+git add .
+git commit -m "Mengimplementasikan view dasbor analitik P14"
+git push
+
 1. buat berkas application\models\Dasbor_model.php
 2. modif application\controllers\Admin.php ==> untuk Controller Dasbor
 3. buat berkas application\controllers\Laporan_controller.php ==> untuk Controller Laporan
 4. modif application\config\routes.php ==> menambah route untuk dasbor dan laporan transaksi
 5. modif application\views\templates\sidebar.php ==> menambah navigasi Laporan Transaksi
+6. modif application\views\admin\index.php ==> awalnya kan tombol logout merah, diganti jadi dasbor analitik
+7.
