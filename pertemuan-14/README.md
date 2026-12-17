@@ -169,6 +169,42 @@ git add .
 git commit -m "Menambahkan menu laporan transaksi P14"
 git push
 
+### E.3. Pemeriksaan Route dan Navigasi
+
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan navigasi P14 telah terintegrasi dengan struktur menu aplikasi.
+
+Aspek pemeriksaan meliputi:
+
+1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`.
+2. Pemanggilan URL laporan mencapai proses pada method `sewa()`.
+3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`.
+4. Menu Dasbor Analitik memiliki tautan menuju route dashboard.
+5. Route dan menu administrasi P1–P13 tetap dipertahankan.
+6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi.
+
+Pada tahap ini, pesan View tidak ditemukan dapat diterima apabila menunjukkan bahwa Controller telah mencapai proses pemanggilan View laporan. Kondisi tersebut belum menunjukkan bahwa halaman laporan berhasil ditampilkan. Pengujian tampilan dilanjutkan setelah View dibuat pada tahap F.
+
+Catat hasil pemeriksaan aktual berikut:
+
+| No. | Aspek Pemeriksaan                   | Hasil Aktual | Status |
+| --- | ----------------------------------- | ------------ | ------ |
+| 1   | Pemetaan route laporan              | ...          | ...    |
+| 2   | Pemanggilan method `sewa()`         | ...          | ...    |
+| 3   | Tautan menu Laporan                 | ...          | ...    |
+| 4   | Tautan menu Dasbor Analitik         | ...          | ...    |
+| 5   | Keberlanjutan route dan menu P1–P13 | ...          | ...    |
+| 6   | Pengendalian akses admin            | ...          | ...    |
+
+**Catatan temuan dan perbaikan:**
+
+- ...
+
+**Status Pemeriksaan E.3:** [Sesuai / Perlu Perbaikan]
+
+git add .
+git commit -m "Mendokumentasikan pemeriksaan route dan navigasi P14"
+git push
+
 1. buat berkas application\models\Dasbor_model.php
 2. modif application\controllers\Admin.php ==> untuk Controller Dasbor
 3. buat berkas application\controllers\Laporan_controller.php ==> untuk Controller Laporan
