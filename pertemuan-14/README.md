@@ -250,10 +250,56 @@ git add .
 git commit -m "Mengimplementasikan view dasbor analitik P14"
 git push
 
+### F.2. Pengembangan View Laporan Transaksi
+
+View laporan transaksi dibuat pada `application/views/admin/laporan_sewa.php`.
+
+Perubahan meliputi:
+
+- Menyediakan filter laporan berdasarkan tanggal mulai dan tanggal selesai.
+- Menampilkan informasi periode laporan.
+- Menampilkan rekapitulasi total pembayaran sewa berstatus valid.
+- Menampilkan rekapitulasi total denda.
+- Menyajikan kode sewa dan identitas penyewa.
+- Menampilkan tanggal mulai, tanggal selesai, dan waktu pengambilan.
+- Menampilkan jumlah kendaraan dan status transaksi.
+- Menampilkan total pembayaran valid dan total denda untuk setiap transaksi.
+- Menangani kondisi ketika laporan tidak memiliki data.
+
+Data laporan diterima dari Controller dan disajikan dalam bentuk tabel. View bertanggung jawab menampilkan informasi sesuai hasil pengolahan Model tanpa melakukan penghitungan ulang terhadap data dari basis data.
+
+Setelah implementasi selesai, periksa kesesuaian struktur tabel, informasi transaksi, nilai rekapitulasi, filter periode, dan penanganan data kosong.
+
+**Dokumentasikan hasil implementasi pada `pertemuan-14\README.md`:**
+
+### F.2. Pengembangan View Laporan Transaksi
+
+View laporan transaksi dibuat pada `application/views/admin/laporan_sewa.php`.
+
+Hasil implementasi meliputi:
+
+1. Filter laporan berdasarkan tanggal mulai dan tanggal selesai.
+2. Informasi periode laporan.
+3. Rekapitulasi total pembayaran valid dan total denda.
+4. Tabel rincian transaksi dan identitas penyewa.
+5. Informasi periode sewa, kendaraan, dan status transaksi.
+6. Total pembayaran valid dan total denda per transaksi.
+7. Penanganan kondisi laporan tanpa data.
+
+**Catatan temuan dan perbaikan:**
+
+- ...
+
+**Status Implementasi:** [Selesai / Perlu Perbaikan]
+
+git add .
+git commit -m "Menambahkan view laporan sewa P14"
+git push
+
 1. buat berkas application\models\Dasbor_model.php
 2. modif application\controllers\Admin.php ==> untuk Controller Dasbor
 3. buat berkas application\controllers\Laporan_controller.php ==> untuk Controller Laporan
 4. modif application\config\routes.php ==> menambah route untuk dasbor dan laporan transaksi
 5. modif application\views\templates\sidebar.php ==> menambah navigasi Laporan Transaksi
 6. modif application\views\admin\index.php ==> awalnya kan tombol logout merah, diganti jadi dasbor analitik
-7.
+7. buat berkas application\views\admin\laporan_sewa.php ==> tampilan dari laporan sewa
