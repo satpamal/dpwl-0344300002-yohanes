@@ -296,6 +296,30 @@ git add .
 git commit -m "Menambahkan view laporan sewa P14"
 git push
 
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario                                        | Hasil Aktual | Status |
+| --- | ----------------------------------------------- | ------------ | ------ |
+| 1   | Menampilkan dasbor analitik                     | ...          | ...    |
+| 2   | Filter periode dasbor                           | ...          | ...    |
+| 3   | Menampilkan grafik transaksi berdasarkan status | ...          | ...    |
+| 4   | Menampilkan halaman Laporan Sewa                | ...          | ...    |
+| 5   | Filter periode laporan                          | ...          | ...    |
+| 6   | Menampilkan ringkasan pembayaran dan denda      | ...          | ...    |
+| 7   | Menampilkan tabel laporan transaksi             | ...          | ...    |
+| 8   | Pengujian regresi menu dan fitur P1–P13         | ...          | ...    |
+
+Catatan pengujian:
+
+- Tanggal pengujian: ...
+- Data uji: ...
+- Temuan: ...
+- Perbaikan: ...
+
+git add .
+git commit -m " Mendokumentasikan pengujian view P14"
+git push
+
 1. buat berkas application\models\Dasbor_model.php
 2. modif application\controllers\Admin.php ==> untuk Controller Dasbor
 3. buat berkas application\controllers\Laporan_controller.php ==> untuk Controller Laporan
