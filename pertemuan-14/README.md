@@ -137,7 +137,22 @@ git add .
 git commit -m "Membuat Controller laporan transaksi P14"
 git push
 
+### E.1. Penambahan Route Laporan Transaksi
+
+Route laporan transaksi ditambahkan pada `application/config/routes.php` dengan pemetaan:
+
+- URL: `admin/laporan/sewa`
+- Controller: `Laporan_controller`
+- Method: `sewa()`
+
+Route tersebut digunakan untuk mengakses halaman laporan transaksi melalui Controller Laporan. Route yang telah tersedia dari P1–P13 tetap dipertahankan.
+
+git add .
+git commit -m "Menambahkan route laporan transaksi P14"
+git push
+
 1. buat berkas application\models\Dasbor_model.php
 2. modif application\controllers\Admin.php ==> untuk Controller Dasbor
 3. buat berkas application\controllers\Laporan_controller.php ==> untuk Controller Laporan
-4.
+4. modif application\config\routes.php ==> menambah route untuk dasbor dan laporan transaksi
+5. modif application\views\templates\sidebar.php ==> menambah navigasi Laporan Transaksi
